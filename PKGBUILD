@@ -89,8 +89,8 @@ package() {
     ln -sfn "$_prefix/bin/$b" "$pkgdir/usr/bin/basalt-inference${b#basalt}"
   done
 
-  # serve/ (the Python server), tools/ (on its sys.path) and data/ (profiles, bench fixtures)
-  for d in serve tools data; do
+	# serve/ (the Python server), tools/ (on its sys.path) data/ (profiles, bench fixtures) and docs (for salty)
+  for d in serve tools data docs; do
     cp -a "$d" "$pkgdir$_prefix/"
   done
   find "$pkgdir$_prefix" -name '__pycache__' -type d -prune -exec rm -rf {} +
